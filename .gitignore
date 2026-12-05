@@ -1,0 +1,38 @@
+# Hide all APK source code from repo clones
+# Source files
+app/src/
+*.kt
+*.java
+*.xml
+!app/src/main/AndroidManifest.xml
+!app/src/main/res/layout/*.xml
+
+# Gradle build files that expose structure
+app/build.gradle
+build.gradle
+settings.gradle
+gradle.properties
+
+# Proguard
+app/proguard-rules.pro
+
+# Keep only workflow and built APKs
+! .github/
+!*.apk
+
+# Build outputs
+app/build/
+build/
+*.apk
+*.aar
+*.aab
+
+# IDE
+.idea/
+*.iml
+.gradle/
+local.properties
+
+# OS
+.DS_Store
+Thumbs.db
