@@ -22,7 +22,7 @@ jobs:
         with:
           packages: 'platforms;android-34 build-tools;34.0.0 platform-tools'
 
-      - name: Generate project files
+      - name: Generate project files and Gradle wrapper
         run: |
           mkdir -p app/src/main/java/com/tagtus/soundboard
           mkdir -p app/src/main/res/layout
@@ -137,7 +137,6 @@ jobs:
           </manifest>
           EOF
 
-          # Layouts and Kotlin sources generated the same way
           cat > app/src/main/res/layout/activity_main.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
           <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -370,11 +369,14 @@ jobs:
           }
           EOF
 
-          gradle wrapper --gradle-version 8.2 || true
+          # Force generate Gradle wrapper
+          curl -sL https://services.gradle.org/distributions/gradle-8.2-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          /tmp/gradle-8.2/bin/gradle wrapper --gradle-version 8.2
+          chmod +x gradlew
 
       - name: Build APK
         run: |
-          chmod +x ./gradlew || true
           ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
